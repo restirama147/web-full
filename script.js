@@ -260,6 +260,31 @@ async function loadReels() {
   }
 }
 
+// ===== Promo: banner diambil dari database lewat /api/promos =====
+async function loadPromos() {
+  const track = document.getElementById("promoTrack");
+  if (!track) return;
+  try {
+    const promos = await getJSON("/promos");
+    if (!promos.length) {
+      track.innerHTML = '<p class="data-msg">Belum ada promo.</p>';
+      return;
+    }
+    track.innerHTML = promos.map(p => `
+      <article class="card promo">
+        <img src="${esc(mediaUrl(p.bannerPath))}" alt="Promo ${esc(p.title)}" loading="lazy">
+        <div class="promo-info">
+          <h3>${esc(p.title)}</h3>
+          <small>Berlaku sampai ${formatDate(p.endDate)}</small>
+        </div>
+      </article>
+    `).join("");
+  } catch (error) {
+    console.error("Gagal memuat promo.", error);
+    track.innerHTML = `<p class="data-msg">${esc(LOAD_ERROR)}</p>`;
+  }
+}
+
 // ===== Artikel: diambil dari database lewat /api/articles =====
 let articles = [];
 const articleList = document.getElementById("articleList");
@@ -322,3 +347,4 @@ if (articleList && articleDialog) {
 
 loadReels();
 loadArticles();
+loadPromos();

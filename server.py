@@ -24,7 +24,7 @@ from pymysql.err import IntegrityError, MySQLError
 from functools import partial
 
 ROOT = Path(__file__).resolve().parent
-FRONTEND_DIR = ROOT / "backend"
+FRONTEND_DIR = ROOT
 PUBLIC_DIR = ROOT
 ASSETS_DIR = (ROOT / "assets").resolve()
 SCHEMA_PATH = ROOT / "web-rsi.sql"
