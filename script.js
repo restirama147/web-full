@@ -1,4 +1,4 @@
-const API_BASE = window.RSI_API_BASE || "/api";
+const API_BASE = window.RSI_API_BASE || "api";
 const FALLBACK_PHOTO = "assets/dokter.png";
 const LOAD_ERROR = "Data belum dapat dimuat. Pastikan server berjalan";
 
@@ -16,7 +16,7 @@ function esc(value) {
 }
 
 function mediaUrl(path) {
-  return API_BASE.replace(/\/api$/, "") + path;
+  return new URL(path.replace(/^\//, ""), new URL(API_BASE, document.baseURI)).href;
 }
 
 function specLabel(specialty) {

@@ -7,7 +7,7 @@
     <title>Jadwal Dokter Admin RSI Gunungkidul</title>
     <link rel="icon" href="assets/logoRSI.png?v=4" type="image/png" sizes="512x512" />
     <link rel="shortcut icon" href="assets/logoRSI.png?v=4" type="image/png" />
-    <link rel="stylesheet" href="./index.css?v=3" />
+    <link rel="stylesheet" href="./index.css?v=4" />
   </head>
   <body class="dashboard-body">
     <div class="dashboard-page">
@@ -75,7 +75,10 @@
 
         <main class="dashboard-content schedule-admin-content">
           <h1>Jadwal Dokter</h1>
-          <div class="schedule-admin-layout">
+          <p class="schedule-empty-state" id="schedule-empty-state" role="status" hidden>
+            Belum ada data dokter. Tambahkan dokter terlebih dahulu untuk mengatur jadwal.
+          </p>
+          <div class="schedule-admin-layout" id="schedule-admin-layout" hidden>
             <section class="schedule-doctor-panel" aria-label="Pilih dokter">
               <label class="doctor-search schedule-doctor-search">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -91,13 +94,13 @@
               </div>
             </section>
 
-            <div class="schedule-doctor-detail">
+           <div class="schedule-doctor-detail">
               <section class="schedule-selected-doctor" aria-label="Dokter terpilih">
                 <span class="schedule-selected-avatar" id="selected-doctor-avatar" aria-hidden="true">Z</span>
                 <span class="schedule-selected-copy">
                   <strong id="selected-doctor-name">dr. Zulbahri</strong>
-                  <small id="selected-doctor-specialty">Spesialis Bedah</small>
-                </span>
+                  <small id="selected-doctor-specialty">Spesialis Bedah</small> 
+                 </span> 
               </section>
 
               <form class="schedule-editor-card" id="schedule-form">
@@ -108,7 +111,7 @@
                   <button class="schedule-save-button" type="submit">Simpan</button>
                 </div>
               </form>
-            </div>
+            </div> 
           </div>
         </main>
       </div>
@@ -121,6 +124,8 @@
       const doctorList = document.querySelector("#schedule-doctor-list");
       const doctorSearch = document.querySelector("#schedule-doctor-search");
       const doctorEmpty = document.querySelector("#schedule-doctor-empty");
+      const scheduleAdminLayout = document.querySelector("#schedule-admin-layout");
+      const scheduleEmptyState = document.querySelector("#schedule-empty-state");
       const scheduleDays = document.querySelector("#schedule-days");
       const scheduleForm = document.querySelector("#schedule-form");
       const saveMessage = document.querySelector("#schedule-save-message");
@@ -195,11 +200,13 @@
         doctorList.querySelectorAll(".schedule-doctor-option").forEach((option) => option.remove());
         doctors.forEach(addOrUpdateDoctorOption);
         if (doctorOptions.length === 0) {
-          doctorEmpty.textContent = "Belum ada data dokter.";
-          doctorEmpty.hidden = false;
+          scheduleAdminLayout.hidden = true;
+          scheduleEmptyState.hidden = false;
           return;
         }
 
+        scheduleAdminLayout.hidden = false;
+        scheduleEmptyState.hidden = true;
         selectedDoctor = doctorOptions[0];
         selectedDoctor.classList.add("is-selected");
         selectedDoctorName.textContent = selectedDoctor.dataset.name;
@@ -212,9 +219,9 @@
         .then(loadDoctors)
         .catch((error) => {
           console.error("Dokter dan jadwal gagal dimuat dari database.", error);
-          doctorEmpty.textContent = error.message;
-          doctorEmpty.hidden = false;
-          saveMessage.textContent = error.message;
+          scheduleAdminLayout.hidden = true;
+          scheduleEmptyState.textContent = `Gagal memuat data dokter: ${error.message}`;
+          scheduleEmptyState.hidden = false;
         });
 
       function createTimeInput(value, day, dayIndex, sessionIndex, timeField) {
@@ -391,4 +398,4 @@
       });
     </script>
   </body>
-</html> 
+</html>

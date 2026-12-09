@@ -1,0 +1,8 @@
+DirectoryIndex index.html
+Options -Indexes
+RewriteEngine On
+RewriteRule ^api/(.*)$ api/index.php?route=/api/$1 [QSA,L]
+RewriteRule ^(dashboard|dokter|jadwalDokter|artikel|promo|reels)\.html$ admin_gate.php?file=$1.html [QSA,L]
+<FilesMatch "^(\.env|.*\.sql|server\.py|requirements\.txt)$">
+  Require all denied
+</FilesMatch>

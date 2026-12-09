@@ -1,7 +1,5 @@
 (() => {
-  const apiBase = location.protocol === "http:"
-    ? `${location.origin}/api`
-    : "http://127.0.0.1:8000/api";
+  const apiBase = new URL("./api", document.baseURI).href.replace(/\/$/, "");
 
   async function request(path, options) {
     let response;
@@ -118,7 +116,7 @@
       method: "POST",
       body: JSON.stringify(reel),
     }),
-    mediaUrl: (path) => new URL(path, apiBase).href,
+    mediaUrl: (path) => new URL(path.replace(/^\//, ""), apiBase).href,
     getPromos: () => request("/promos"),
     createPromo: (promo) => request("/promos", {
       method: "POST",
